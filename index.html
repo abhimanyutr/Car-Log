@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog</title>
+    <script src="./script.js"></script>
+    <!-- Tailwind -->
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+     <!-- google fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Archivo+Black&family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Bebas+Neue&family=Caprasimo&family=Caveat:wght@400..700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Emblema+One&family=Holtwood+One+SC&family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&family=Jost:ital,wght@0,100..900;1,100..900&family=Libertinus+Math&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lilita+One&family=Poller+One&family=Raleway:ital,wght@0,100..900;1,100..900&family=Rammetto+One&family=Sevillana&display=swap" rel="stylesheet">
+<style>
+  h1{
+   font-family: "Emblema One", system-ui;
+  }
+  .headMain{
+    font-family: "Rammetto One", sans-serif;
+    font-size: xx-large;
+    color: rgb(4, 235, 247);
+    text-shadow: 1px 4px 3px rgb(0, 0, 0);
+    
+  }
+  body{
+    background-image: url("https://images.pexels.com/photos/1037995/pexels-photo-1037995.jpeg");
+    background-size: cover;
+    
+  }
+</style>
+</head>
+<body>
+    <div>
+      
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-30 px-10">
+    <div>
+       <h1 class="text-center font-medium headMain mt-0">Car Details</h1> 
+
+<form class="max-w-sm mx-auto">
+  <div class="mb-5">
+    <label for="carname" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-500">Car Brand</label>
+    <input type="carname" id="carname" class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-xs-light" placeholder="Car Brand" required />
+  </div>
+  <div class="mb-5">
+    <label for="carprice" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-500">price</label>
+    <input type="text" id="carprice" class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-xs-light" placeholder="Price" required />
+  </div>
+  <div class="mb-5 ">
+    <label for="carcode" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-500">Key</label>
+    <input type="password" id="carcode" class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 dark:shadow-xs-light" placeholder="Key" required />
+  </div>
+  <div id="added" class="text-center">
+
+  </div>
+  <div class="flex justify-center">
+      <button onclick="saveRecord()" type="button" class="mt-5 text-white bg-green-500 hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-lime-600 dark:hover:bg-lime-900 dark:focus:ring-gray-100">Save Records</button>
+
+  </div>
+</form>
+
+    </div>
+    <div class="mt-6">
+        
+
+<form class="max-w-sm mx-auto">
+     <h1 class="text-center font-medium mb-6">Enter Key to Retrieve Data</h1> 
+ 
+    
+<form class="max-w-md mx-auto mb-6">   
+    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+    <div class="relative">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+            </svg>
+        </div>
+        <input type="text" id="carCode" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search car by code ..." required />
+        <button type="button" onclick="searchCar(document.getElementById('carCode').value)"  class="text-white absolute end-2.5 bottom-2.5 bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Search</button>
+    </div>
+</form>
+
+    <div id="result" class=" flex items-start mb-5 mt-8 justify-center">
+
+    </div>
+</form>
+</div>
+  
+<div class="mt-6">
+      <form class="max-w-sm mx-auto">
+     <h1 class="text-center font-medium mb-6">Enter Key to Remove Data</h1> 
+  
+    
+<form class="max-w-md mx-auto mb-6">   
+    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Remove</label>
+    <div class="relative">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+            </svg>
+        </div>
+        <input type="text" id="carRemove" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Remove car by code ..." required />
+        <button type="button" onclick="removeCar(document.getElementById('carRemove').value)"  class="text-white absolute end-2.5 bottom-2.5 bg-red-800 hover:bg-red-600 focus:ring-1 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-4 py-2 dark:border-2 border-red-900 dark:hover:bg-red-700 ">Remove</button>
+    </div>
+</form>
+
+    <div id="remove" class=" flex items-start mb-5 mt-8 justify-center">
+
+    </div>
+</form>
+<div class="flex justify-center mt-40">
+      <button type="button" onclick="removeAll()" class="text-white bg-red-800  shadow-2xl dark:hover:bg-red-700 focus:ring-4 focus:outline-none focus:ring-[#050708]/50 font-medium rounded-lg text-sm px-15 py-2.5 text-center inline-flex items-center dark:hover:bg-[#050708]/40 dark:focus:ring-gray-600 me-2 mb-2">
+<img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/delete-1432400-1211078.png" alt="" width="30">
+Remove All Records
+</button>
+    </div>
+    </div>
+    
+    
+</div>
+
+
+    </div>
+
+    
+</body>
+</html>
